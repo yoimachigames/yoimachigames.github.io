@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="無音カメラ">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icon-cam-180.png">
+<link rel="icon" href="icon-cam-192.png">
+<link rel="manifest" href="cam.webmanifest">
+<title>無音カメラ</title>
+<link rel="stylesheet" href="app.css?v=__V__">
+</head>
+<body class="cam">
+<!--ICONS-->
+<div id="app">
+  <header class="top">
+    <div class="grp">
+      <button class="ib" id="bTorch" aria-label="ライト" hidden><svg class="i"><use href="#i-bolt-off"/></svg></button>
+      <button class="ib" id="bTimer" aria-label="タイマー"><svg class="i"><use href="#i-timer"/></svg><small></small></button>
+    </div>
+    <div class="grp">
+      <button class="pill" id="bRatio" aria-label="縦横比">4:3</button>
+    </div>
+    <div class="grp">
+      <button class="ib" id="bGrid" aria-label="グリッド"><svg class="i"><use href="#i-grid"/></svg></button>
+      <button class="ib" id="bSet" aria-label="設定"><svg class="i"><use href="#i-gear"/></svg></button>
+    </div>
+  </header>
+  <main class="stage" id="stage">
+    <div class="vf" id="vf">
+      <video id="v" playsinline muted autoplay></video>
+      <div class="grid" id="grid" hidden></div>
+      <div class="blink" id="blink"></div>
+      <div class="count" id="count" hidden></div>
+      <div class="badge" id="zbadge" hidden></div>
+      <div class="msg" id="msg">
+        <div><div class="spin" style="margin:0 auto"></div></div>
+      </div>
+    </div>
+  </main>
+  <footer class="bottom">
+    <div class="zoomrow" id="zoomrow"></div>
+    <nav class="modes"><a class="on" href="./" aria-current="page">写真</a><a href="scan.html" id="toScan">書類 → PDF</a></nav>
+    <div class="ctrl">
+      <button class="thumb" id="bThumb" aria-label="撮った写真"><img alt="" id="thumbImg" hidden></button>
+      <button class="shutter" id="bShutter" aria-label="撮影（長押しで連写）"><span class="bn" id="burstN"></span></button>
+      <button class="roundb" id="bFlip" aria-label="カメラ切り替え"><svg class="i"><use href="#i-flip"/></svg></button>
+    </div>
+  </footer>
+</div>
+
+<section class="panel" id="gal" hidden aria-label="写真">
+  <div class="ph">
+    <button class="tb" id="galBack"><svg class="i"><use href="#i-back"/></svg>カメラ</button>
+    <h1 id="galTitle">写真</h1>
+    <button class="tb" id="galSel">選択</button>
+  </div>
+  <div class="pb" id="galBody"></div>
+  <div class="pf" id="galFoot" hidden>
+    <button class="act" id="gShare"><svg class="i"><use href="#i-share"/></svg>保存・共有</button>
+    <button class="act" id="gPdf"><svg class="i"><use href="#i-doc"/></svg>PDFにする</button>
+    <button class="act danger" id="gDel"><svg class="i"><use href="#i-trash"/></svg>削除</button>
+  </div>
+</section>
+
+<section class="panel viewer" id="view" hidden aria-label="写真を見る">
+  <div class="ph">
+    <button class="tb" id="vBack"><svg class="i"><use href="#i-back"/></svg></button>
+    <h1 id="vTitle"></h1>
+    <span class="tb" id="vIdx" style="color:var(--sub)"></span>
+  </div>
+  <div class="vstrip" id="vStrip"></div>
+  <div class="pf">
+    <button class="act" id="vShare"><svg class="i"><use href="#i-share"/></svg>保存・共有</button>
+    <button class="act" id="vPdf"><svg class="i"><use href="#i-doc"/></svg>PDFにする</button>
+    <button class="act danger" id="vDel"><svg class="i"><use href="#i-trash"/></svg>削除</button>
+  </div>
+</section>
+
+<script src="common.js?v=__V__"></script>
+<script src="cam.js?v=__V__"></script>
+</body>
+</html>

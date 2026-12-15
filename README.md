@@ -13,6 +13,7 @@ python3 build.py          # content/ から docs/ の HTML を作り直す
 - Steam のストアページができたら：`content/games.json` の `steam_app_id` に数字を入れて `build.py`。ゲームのページとトップに「ウィッシュリストに入れる」が出る
 - ドメインが決まったら：`content/site.json` の `site_url` を入れて `build.py`（正規 URL・言語の対応・サイトマップ・SNS 用の画像の URL が入る）。`docs/CNAME` も置く
 - 連絡先・X：`content/site.json` の `contact_email`・`x_url`
+- 無音カメラ・きれいPDF：`docs/cam/`（サイトからはリンクしない道具。`build.py` は触らない。作り直しは `tools/cam/README.md`）
 - 絵・体験版・プレスキット：`tools/prepare_assets.py` がゲームの作業場所から作る（中身はこのリポジトリに入っているものが正）
 
 ## 決まり

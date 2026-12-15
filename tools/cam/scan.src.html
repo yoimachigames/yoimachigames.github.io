@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="きれいPDF">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icon-scan-180.png">
+<link rel="icon" href="icon-scan-192.png">
+<link rel="manifest" href="scan.webmanifest">
+<title>きれいPDF</title>
+<link rel="stylesheet" href="app.css?v=__V__">
+</head>
+<body class="scan">
+<!--ICONS-->
+<div id="app">
+  <header class="top">
+    <div class="grp">
+      <button class="ib" id="bTorch" aria-label="ライト" hidden><svg class="i"><use href="#i-bolt-off"/></svg></button>
+      <button class="pill" id="bAuto" aria-pressed="true">自動撮影</button>
+    </div>
+    <div class="grp">
+      <button class="ib" id="bHelp" aria-label="使い方"><svg class="i"><use href="#i-help"/></svg></button>
+    </div>
+  </header>
+  <main class="stage" id="stage">
+    <div class="vf" id="vf">
+      <video id="v" playsinline muted autoplay></video>
+      <svg class="ov" id="ov" preserveAspectRatio="xMidYMid slice"><polygon id="poly" points="" /></svg>
+      <div class="blink" id="blink"></div>
+      <div class="badge" id="status">書類を画面に入れてください</div>
+      <div class="msg" id="msg"><div><div class="spin" style="margin:0 auto"></div></div></div>
+    </div>
+  </main>
+  <footer class="bottom">
+    <nav class="modes"><a href="./">写真</a><a class="on" href="scan.html" aria-current="page">書類 → PDF</a></nav>
+    <div class="ctrl">
+      <button class="lbl" id="bImport" aria-label="写真やPDFを取り込む"><span class="roundb"><svg class="i"><use href="#i-image"/></svg></span>取り込む</button>
+      <button class="shutter" id="bShutter" aria-label="撮影">
+        <svg class="ring" viewBox="0 0 78 78"><circle cx="39" cy="39" r="37" fill="none" stroke="#47d18c" stroke-width="4" stroke-dasharray="232.5" stroke-dashoffset="232.5" id="ring"/></svg>
+      </button>
+      <button class="thumb" id="bPages" aria-label="撮ったページ"><img alt="" id="pagesImg" hidden><span class="n" id="pagesN" hidden></span></button>
+    </div>
+  </footer>
+</div>
+
+<section class="panel" id="edit" hidden aria-label="ページの確認">
+  <div class="ph">
+    <button class="tb" id="eBack"><svg class="i"><use href="#i-back"/></svg>撮影</button>
+    <input class="titlein" id="eTitle" aria-label="ファイル名" enterkeyhint="done">
+    <button class="tb" id="eMore">新規</button>
+  </div>
+  <div class="pb" id="eBody">
+    <div class="allf" id="allf"><span>すべてのページの仕上がり</span><div class="seg" id="allSeg"><button data-v="clean">きれい</button><button data-v="gray">白黒</button><button data-v="bw">くっきり</button><button data-v="orig">元の色</button></div></div>
+    <ol class="pages" id="pages"></ol>
+  </div>
+  <div class="pf">
+    <button class="btn sub" id="eAdd"><svg class="i"><use href="#i-plus"/></svg>追加</button>
+    <button class="btn" id="eMake"><svg class="i"><use href="#i-file"/></svg>PDFを作る</button>
+  </div>
+</section>
+
+<section class="panel crop" id="crop" hidden aria-label="切り抜きの調整">
+  <div class="ph">
+    <button class="tb" id="cCancel">キャンセル</button>
+    <h1>四隅を合わせる</h1>
+    <button class="tb" id="cDone"><b>完了</b></button>
+  </div>
+  <div class="cstage" id="cStage">
+    <canvas id="cImg"></canvas>
+    <svg id="cSvg"><polygon id="cPoly" points=""/></svg>
+    <div class="loupe" id="loupe" hidden><canvas id="lc" width="232" height="232"></canvas></div>
+    <div class="hint">角や辺をドラッグ</div>
+  </div>
+  <div class="pf">
+    <button class="act" id="cFull"><svg class="i"><use href="#i-full"/></svg>全体</button>
+    <button class="act" id="cAuto"><svg class="i"><use href="#i-magic"/></svg>自動で合わせる</button>
+    <button class="act" id="cRot"><svg class="i"><use href="#i-rot"/></svg>回転</button>
+  </div>
+</section>
+
+<input type="file" id="fImg" accept="image/*" multiple hidden>
+<input type="file" id="fPdf" accept="application/pdf,.pdf" hidden>
+
+<script src="common.js?v=__V__"></script>
+<script src="docproc.js?v=__V__"></script>
+<script src="pdfwriter.js?v=__V__"></script>
+<script src="scan.js?v=__V__"></script>
+</body>
+</html>
