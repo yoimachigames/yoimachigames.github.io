@@ -108,6 +108,8 @@ dl.facts, .facts dl { margin: 0; display: grid; gap: 0; }
 .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
 .shots img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; }
 .shots a:hover img { outline: 2px solid var(--gold); }
+.shots.phone { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.shots.phone img { aspect-ratio: 1206 / 2622; border-radius: 16px; }
 
 /* devlog post */
 .post-body h1 { margin-bottom: 1em; }
@@ -155,6 +157,7 @@ details p { margin: 12px 0 4px; font-size: 14px; color: var(--mute); }
   .post-thumb { flex: none; }
   .post-thumb img { width: 100%; }
   .shots { grid-template-columns: 1fr; }
+  .shots.phone { grid-template-columns: repeat(2, 1fr); }
   .btns .btn { flex: 1 1 100%; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

@@ -47,7 +47,9 @@
     "notfound_p": "アドレスが変わったか、まだ無いページです。",
     "video_fallback": "このブラウザでは動画を再生できません。",
     "open_full": "大きな画像を開く",
-    "skip": "本文へ移動"
+    "skip": "本文へ移動",
+    "appstore": "App Storeで見る",
+    "appstore_soon": "App Storeで近日公開"
   },
   "en": {
     "studio": "Yoimachi",
@@ -93,6 +95,8 @@
     "notfound_p": "The address may have changed, or the page doesn't exist yet.",
     "video_fallback": "Your browser can't play this video.",
     "open_full": "Open the large image",
-    "skip": "Skip to content"
+    "skip": "Skip to content",
+    "appstore": "View on the App Store",
+    "appstore_soon": "Coming soon to the App Store"
   }
 }

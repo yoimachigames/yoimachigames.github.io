@@ -109,11 +109,21 @@ def btn(href, label, cls=''):
 
 
 def wishlist(g, lang, small=False):
+    """Store buttons: Steam (unless "steam": false) and the App Store (when the game has an "appstore" entry)."""
     t = SITE[lang]; s = ' small' if small else ''
-    if g['steam_app_id']:
-        return btn(f'https://store.steampowered.com/app/{g["steam_app_id"]}/?utm_source=yoimachi_site&utm_campaign={g["slug"]}',
-                   t['wishlist'], 'steam' + s)
-    return f'<span class="btn disabled{s}" aria-disabled="true">{E(t["wishlist_soon"])}</span>'
+    out = ''
+    if g.get('steam', True):
+        if g['steam_app_id']:
+            out += btn(f'https://store.steampowered.com/app/{g["steam_app_id"]}/?utm_source=yoimachi_site&utm_campaign={g["slug"]}',
+                       t['wishlist'], 'steam' + s)
+        else:
+            out += f'<span class="btn disabled{s}" aria-disabled="true">{E(t["wishlist_soon"])}</span>'
+    if 'appstore' in g:
+        if g['appstore'].get('id'):
+            out += btn(f'https://apps.apple.com/{g["appstore"].get("store", "jp")}/app/id{g["appstore"]["id"]}', t['appstore'], 'primary' + s)
+        else:
+            out += f'<span class="btn disabled{s}" aria-disabled="true">{E(t["appstore_soon"])}</span>'
+    return out
 
 
 def game_card(g, lang, path):
@@ -190,10 +200,12 @@ def game_page(g, lang):
                    f'<source src="{rel(path, "media/" + tv + "-720p.mp4")}" type="video/mp4">{E(t["video_fallback"])}</video></section>')
     facts = ''.join(f'<div><dt>{E(t[k])}</dt><dd>{E(v)}</dd></div>' for k, v in (
         ('facts_genre', d['genre']), ('facts_players', d['players']), ('facts_platforms', d['platforms']),
-        ('facts_languages', d['languages']), ('facts_release', t['tba']), ('facts_price', t['tba'])))
+        ('facts_languages', d['languages']), ('facts_release', d.get('release', t['tba'])), ('facts_price', d.get('price', t['tba']))))
     feats = ''.join(f'<li>{E(x)}</li>' for x in d['features'])
+    phone = g.get('shots_shape') == 'phone'
+    sw, sh = (804, 1748) if phone else (1280, 720)
     shots = ''.join(f'<a href="{gi("shots/" + lang + "/" + n + ".webp")}" title="{E(t["open_full"])}">'
-                    f'<img src="{gi("shots/" + lang + "/" + n + ".webp")}" alt="{E(a)}" width="1280" height="720" loading="lazy"></a>'
+                    f'<img src="{gi("shots/" + lang + "/" + n + ".webp")}" alt="{E(a)}" width="{sw}" height="{sh}" loading="lazy"></a>'
                     for n, a in zip(g['shots'], d['shot_alts']))
     body = (f'<section class="ghero"><img class="ghero-bg" src="{gi("hero.webp")}" alt="" width="2400" height="775">'
             f'<div class="ghero-in"><h1 class="{"glogo" if g["logo"] else "gtitle"}">{title_html}</h1></div></section>'
@@ -203,7 +215,7 @@ def game_page(g, lang):
             f'</section>'
             f'<div class="split">{trailer}<section class="block facts"><dl>{facts}</dl></section></div>'
             f'<section class="block"><h2>{E(t["features_h"])}</h2><ul class="feats">{feats}</ul></section>'
-            f'<section class="block"><h2>{E(t["shots_h"])}</h2><div class="shots">{shots}</div></section>'
+            f'<section class="block"><h2>{E(t["shots_h"])}</h2><div class="shots{" phone" if phone else ""}">{shots}</div></section>'
             f'<p class="block"><a class="more" href="{rel(path, lp(lang, "press/"))}#{s}">{E(t["press_link"])} →</a></p></div>')
     write(path, lang, d['title'], d['short'][:120], body, image=f'img/games/{s}/og-{lang}.jpg', alt_path=alt, active='games',
           full_title=f'{d["title"]}: {d["catch"]} | {t["studio_full"]}')
@@ -250,10 +262,10 @@ PRESS = {
             '宵待舎の公式アカウントや公式の配信だと誤解される名乗り方は、ご遠慮ください。',
         ],
         'studio_h': 'スタジオについて',
-        'studio': [('名前', '宵待舎（よいまちしゃ）／ Yoimachi'), ('拠点', '日本'), ('つくっているもの', '夜にちょっと遊ぶのにちょうどいいゲーム。現在3本を開発中')],
+        'studio': [('名前', '宵待舎（よいまちしゃ）／ Yoimachi'), ('拠点', '日本'), ('つくっているもの', '夜にちょっと遊ぶのにちょうどいいゲーム（Steam・iPhone）')],
         'contact': '連絡先', 'contact_soon': '連絡用のメールアドレスは準備中です。',
         'brand_dl': 'スタジオのロゴ一式（PNG・SVG）',
-        'kit': 'プレスキット（ロゴ・キーアート・スクリーンショット）', 'kit_rw': 'プレスキット（スクリーンショット。キーアートは準備中）',
+        'kit': 'プレスキット（ロゴ・キーアート・スクリーンショット）', 'kit_rw': 'プレスキット（スクリーンショット。キーアートは準備中）', 'kit_soon': 'プレスキットは準備中です。スクリーンショットはゲームのページから保存できます。',
         'trailer_dl': 'トレーラー（1080p）', 'ja': '日本語版', 'en': '英語版', 'page': 'ゲームのページ',
         'ai_h': 'AI の使用について', 'dl_h': 'ダウンロード',
     },
@@ -270,10 +282,10 @@ PRESS = {
             'Please don\'t present yourself as an official Yoimachi account or an official stream.',
         ],
         'studio_h': 'About the studio',
-        'studio': [('Name', 'Yoimachi (宵待舎, "the house that waits for evening")'), ('Based in', 'Japan'), ('What we make', 'Games for the evening. Three titles currently in development')],
+        'studio': [('Name', 'Yoimachi (宵待舎, "the house that waits for evening")'), ('Based in', 'Japan'), ('What we make', 'Games for the evening (Steam and iPhone)')],
         'contact': 'Contact', 'contact_soon': 'A contact email address is coming soon.',
         'brand_dl': 'Studio logos (PNG and SVG)',
-        'kit': 'Press kit (logos, key art, screenshots)', 'kit_rw': 'Press kit (screenshots; key art coming soon)',
+        'kit': 'Press kit (logos, key art, screenshots)', 'kit_rw': 'Press kit (screenshots; key art coming soon)', 'kit_soon': 'Press kit coming soon. Screenshots can be saved from the game page.',
         'trailer_dl': 'Trailer (1080p)', 'ja': 'Japanese', 'en': 'English', 'page': 'Game page',
         'ai_h': 'Use of AI', 'dl_h': 'Downloads',
     },
@@ -290,8 +302,12 @@ def press(lang):
         d = g[lang]; s = g['slug']
         facts = ''.join(f'<div><dt>{E(t[k])}</dt><dd>{E(v)}</dd></div>' for k, v in (
             ('facts_genre', d['genre']), ('facts_players', d['players']), ('facts_platforms', d['platforms']),
-            ('facts_languages', d['languages']), ('facts_release', t['tba']), ('facts_price', t['tba'])))
-        dls = [f'<li><a href="{rel(path, "press/" + g["presskit"])}" download>{E(P["kit_rw"] if not g["logo"] else P["kit"])}</a> <span class="small">ZIP · {mb(g["presskit"])}</span></li>']
+            ('facts_languages', d['languages']), ('facts_release', d.get('release', t['tba'])), ('facts_price', d.get('price', t['tba']))))
+        dls = []
+        if g.get('presskit'):
+            dls.append(f'<li><a href="{rel(path, "press/" + g["presskit"])}" download>{E(P["kit_rw"] if not g["logo"] else P["kit"])}</a> <span class="small">ZIP · {mb(g["presskit"])}</span></li>')
+        else:
+            dls.append(f'<li>{E(P["kit_soon"])}</li>')
         if g['trailer']:
             for l in ('ja', 'en'):
                 f = f'{s}-trailer-{l}-1080p.mp4'
