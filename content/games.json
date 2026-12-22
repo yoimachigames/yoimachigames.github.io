@@ -91,7 +91,7 @@
     "steam": false,
     "steam_app_id": 0,
     "appstore": {
-      "id": 0,
+      "id": 6849470867,
       "store": "jp"
     },
     "play": "",
@@ -120,7 +120,7 @@
       "players": "1人（1台で交代するふたり勝負も）",
       "platforms": "iPhone（App Store・日本）",
       "languages": "日本語",
-      "release": "App Storeで近日公開",
+      "release": "App Storeで配信中（日本）",
       "price": "無料（アプリ内課金あり）",
       "features": [
         "画面をタップすると、揺れているすしねこが落ちる。真ん中にピタッと乗せると「ピタ」",
@@ -150,7 +150,7 @@
       "players": "1 (two players taking turns on one device)",
       "platforms": "iPhone (App Store, Japan)",
       "languages": "Japanese",
-      "release": "Coming soon to the App Store (Japan)",
+      "release": "Out now on the App Store (Japan)",
       "price": "Free (with optional in-app purchases)",
       "features": [
         "Tap to drop the swaying sushi cat. Land it in the middle for a \"Pita!\"",
