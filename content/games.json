@@ -4,7 +4,7 @@
     "steam": false,
     "steam_app_id": 0,
     "appstore": {
-      "id": 0,
+      "id": 6848439272,
       "store": "jp"
     },
     "play": "",
@@ -33,7 +33,7 @@
       "players": "1人（友だちとベスト比べも）",
       "platforms": "iPhone（App Store）",
       "languages": "日本語・英語",
-      "release": "App Storeで近日公開",
+      "release": "App Storeで配信中",
       "price": "無料（アプリ内課金あり）",
       "features": [
         "列の先頭をタップして待ち枠へ。同じくだもの帽子が3匹そろうと湯船へちゃぽん",
@@ -64,7 +64,7 @@
       "players": "1 (compare bests with friends)",
       "platforms": "iPhone (App Store)",
       "languages": "Japanese, English",
-      "release": "Coming soon to the App Store",
+      "release": "Out now on the App Store",
       "price": "Free (with optional in-app purchases)",
       "features": [
         "Tap a lane to send its front capybara to the bench. Three matching fruit hats hop into the bath",
