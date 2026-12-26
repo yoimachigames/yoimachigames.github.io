@@ -356,5 +356,6 @@ if __name__ == '__main__':
     for lang in LANGS:
         home(lang); devlog(lang); press(lang)
         for g in GAMES: game_page(g, lang)
+    PAGES.append('tsume/')   # カピバラ詰め放題（docs/tsume/ は yoimachi-factory/games/08-kapi-tsume で作った物をそのまま置く）
     not_found(); sitemap()
     print('built', len(PAGES), 'pages', '(preview links)' if PREVIEW else '')
