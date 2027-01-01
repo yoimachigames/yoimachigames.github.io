@@ -16,6 +16,8 @@ python3 build.py          # content/ から docs/ の HTML を作り直す
 - 連絡先・X：`content/site.json` の `contact_email`・`x_url`
 - 無音カメラ・きれいPDF：`docs/cam/`（サイトからはリンクしない道具。`build.py` は触らない。作り直しは `tools/cam/README.md`）
 - カピバラ詰め放題：`docs/tsume/`（`build.py` は触らない。元は yoimachi-factory `games/08-kapi-tsume` の `dist/`。`5/`〜`67/` は匹数入りのリンクカード）
+- すしピタ！ブラウザ版：`docs/sushi/`（元は yoimachi-factory `games/06-sushipita-web/build.py`）
+- カピわっか！試し遊び：`docs/wakka/`（元は yoimachi-factory `games/09-kapi-wakka/build-web.cjs`。検索に出さない。サイトからはまだリンクしない）
 - 絵・体験版・プレスキット：`tools/prepare_assets.py` がゲームの作業場所から作る（中身はこのリポジトリに入っているものが正）
 
 ## 決まり
